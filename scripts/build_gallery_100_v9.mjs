@@ -180,8 +180,8 @@ if (process.argv[1] && process.argv[1].endsWith('build_gallery_100_v9.mjs')) {
   const GITHUB_URL = 'https://github.com/mnbvcxzz1375/wechat-hongbao';
   const UPSTREAM_URL = 'https://github.com/Return7-T/wechat-hongbao';
   const USDT_ADDR = 'TH7s1jHqdLMhbQwHaW2S7fGWJPXhfEQ9Hs';
-  const wxQrUri = `data:image/png;base64,${(await sharp('media/sponsor/wechat-pay.png').resize({ width: 380 }).png({ palette: true, quality: 90 }).toBuffer()).toString('base64')}`;
-  const usdtQrUri = `data:image/jpeg;base64,${(await sharp('media/sponsor/usdt-trc20.jpg').resize({ width: 380 }).jpeg({ quality: 88, mozjpeg: true }).toBuffer()).toString('base64')}`;
+  const wxQrUri = `data:image/png;base64,${(await sharp('media/sponsor/wechat-pay.png').resize({ width: 560 }).png({ palette: true, quality: 92 }).toBuffer()).toString('base64')}`;
+  const usdtQrUri = `data:image/jpeg;base64,${(await sharp('media/sponsor/usdt-trc20.jpg').resize({ width: 560 }).jpeg({ quality: 90, mozjpeg: true }).toBuffer()).toString('base64')}`;
 
   const html = `<!doctype html>
 <html lang="zh-CN">
@@ -452,32 +452,33 @@ body.view-fp .pair,body.view-si .pair{grid-template-columns:1fr;max-width:240px;
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* Guide & Sponsor Modals + Clean Minimalist Footer */
-.guide-tabs{display:flex;gap:6px;margin-bottom:14px}
-.guide-tabs button{height:32px;padding:0 13px;border-radius:9px;background:var(--soft);font-size:12.5px;font-weight:600;color:var(--muted)}
-.guide-tabs button.active{background:var(--ink);color:#fff}
+.guide-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;background:var(--soft);padding:4px;border-radius:12px}
+.guide-tabs button{min-height:38px;padding:8px 14px;border-radius:9px;background:transparent;font-size:13px;font-weight:600;color:var(--muted);line-height:1.35;transition:.15s}
+.guide-tabs button.active{background:var(--ink);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .guide-pane{display:none}.guide-pane.on{display:block}
-.prompt-box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#faf8f4;margin-bottom:12px}
-.prompt-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.prompt-hd strong{font-size:13px}
-.prompt-pre{margin:0;white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.62;color:#3b322c;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px}
+.prompt-box{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#faf8f4;margin-bottom:16px}
+.prompt-box:last-child{margin-bottom:0}
+.prompt-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.prompt-hd strong{font-size:13.5px;line-height:1.4}
+.prompt-pre{margin:0;white-space:pre-wrap;word-break:break-word;font-size:12.5px;line-height:1.78;color:#332b26;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .qr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:520px){.qr-grid{grid-template-columns:1fr}}
 .qr-card{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;background:#faf8f4}
-.qr-card img{width:100%;max-width:210px;border-radius:10px;display:block;margin:0 auto 10px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.qr-card h4{margin:0 0 4px;font-size:14px}
-.qr-card p{margin:0;font-size:11.5px;color:var(--muted)}
-.addr-row{display:flex;align-items:center;gap:6px;margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 8px}
-.addr-row code{flex:1;font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.qr-card img{width:100%;max-width:260px;height:auto;border-radius:12px;display:block;margin:0 auto 12px;box-shadow:0 4px 16px rgba(0,0,0,.09)}
+.qr-card h4{margin:0 0 4px;font-size:15px}
+.qr-card p{margin:0;font-size:12px;color:var(--muted)}
+.addr-row{display:flex;align-items:center;gap:6px;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.addr-row code{flex:1;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 
-.site-foot{max-width:1440px;margin:0 auto;padding:24px 20px 56px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
-.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;font-size:13px;color:var(--muted)}
+.site-foot{max-width:1440px;margin:0 auto;padding:32px 20px 68px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;font-size:13.5px;color:var(--muted)}
 .foot-links a{color:var(--ink);font-weight:600;text-decoration:none}
 .foot-links a:hover{color:var(--red);text-decoration:underline}
-.foot-qrs{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.foot-qr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;width:190px;display:flex;flex-direction:column;align-items:center;gap:6px}
-.foot-qr img{width:148px;height:148px;object-fit:contain;border-radius:8px}
-.foot-qr span{font-size:12px;font-weight:600;color:var(--ink)}
-.foot-qr small{font-size:10.5px;color:var(--muted)}
+.foot-qrs{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;width:100%}
+.foot-qr{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;width:300px;max-width:92vw;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(48,30,18,.05)}
+.foot-qr img{width:260px;max-width:100%;height:auto;display:block;border-radius:12px}
+.foot-qr span{font-size:15px;font-weight:700;color:var(--ink)}
+.foot-qr small{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -533,23 +534,26 @@ body.view-fp .pair,body.view-si .pair{grid-template-columns:1fr;max-width:240px;
     </div>
     <div class="foot-qr">
       <img src="${usdtQrUri}" alt="USDT TRC20 收款码">
-      <span>USDT (TRC20)</span>
-      <button type="button" class="act" data-copy-text="${USDT_ADDR}">复制地址</button>
+      <span>USDT (TRON / TRC20)</span>
+      <div class="addr-row" style="width:100%;margin-top:0">
+        <code>${USDT_ADDR}</code>
+        <button type="button" class="act" data-copy-text="${USDT_ADDR}">复制</button>
+      </div>
     </div>
   </div>
 </footer>
 
 <!-- Modal 4: How to Use Skill with Agents OR Directly in Doubao / Qwen / ChatGPT -->
 <div class="modal" id="m-guide" aria-hidden="true">
-  <div class="sheet" style="width:min(640px,96vw)">
+  <div class="sheet" style="width:min(660px,96vw)">
     <div class="sheet-hd">
-      <h2>如何给 Agent 装 Skill，或在豆包 / 千问 / ChatGPT 直接出图</h2>
+      <h2>使用指南 · Skill 与对话出图</h2>
       <button type="button" class="xbtn" data-close="m-guide">✕</button>
     </div>
-    <div class="sheet-bd">
+    <div class="sheet-bd" style="padding:20px 24px 24px">
       <div class="guide-tabs" id="guide-tabs">
-        <button type="button" class="active" data-gp="agent">方式一：给 AI Agent 装 Skill（自动出三件套 + PSD）</button>
-        <button type="button" data-gp="chat">方式二：豆包 / 千问 / ChatGPT 直接对话出图</button>
+        <button type="button" class="active" data-gp="agent">AI Agent 安装 Skill</button>
+        <button type="button" data-gp="chat">豆包 / 千问 / ChatGPT 对话出图</button>
       </div>
 
       <div class="guide-pane on" id="gp-agent">
@@ -606,7 +610,7 @@ cd ~/.gemini/antigravity/skills/wechat-hongbao &amp;&amp; npm ci</pre>
 
 <!-- Modal 5: Sponsor / Tip QR Modal -->
 <div class="modal" id="m-sponsor" aria-hidden="true">
-  <div class="sheet" style="width:min(540px,96vw)">
+  <div class="sheet" style="width:min(640px,96vw)">
     <div class="sheet-hd">
       <h2>赞赏支持 · 请作者喝杯咖啡 ☕</h2>
       <button type="button" class="xbtn" data-close="m-sponsor">✕</button>

@@ -174,5 +174,5 @@ node scripts/pack_wild_v9.mjs 图1底图.jpg 图2破边层.jpg 输出目录-完�
 
 | 微信支付（Andrew） | USDT（TRON / TRC20） |
 | :---: | :---: |
-| <img src="media/sponsor/wechat-pay.png" width="220" alt="微信支付赞赏码"> | <img src="media/sponsor/usdt-trc20.jpg" width="220" alt="USDT TRC20 收款码"> |
+| <img src="media/sponsor/wechat-pay.png" width="280" alt="微信支付赞赏码"> | <img src="media/sponsor/usdt-trc20.jpg" width="280" alt="USDT TRC20 收款码"> |
 | 微信扫一扫赞赏支持 | 仅支持 TRON 资产<br>`TH7s1jHqdLMhbQwHaW2S7fGWJPXhfEQ9Hs` |
