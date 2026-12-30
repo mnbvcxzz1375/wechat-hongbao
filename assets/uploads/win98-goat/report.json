@@ -1,0 +1,45 @@
+{
+  "cover": {
+    "width": 957,
+    "height": 1278,
+    "bytes": 122541,
+    "format": "jpeg"
+  },
+  "pendant": {
+    "width": 1053,
+    "height": 1746,
+    "bytes": 112769,
+    "format": "png",
+    "bounds": [
+      8,
+      6,
+      1046,
+      1740
+    ],
+    "visiblePixels": 455562,
+    "outsideBodyPixels": 201036,
+    "nearUiPixels": 0,
+    "waistBoxPixels": 0,
+    "review": []
+  },
+  "bubble": {
+    "width": 480,
+    "height": 384,
+    "bytes": 40952,
+    "format": "png",
+    "bounds": [
+      237,
+      2,
+      465,
+      382
+    ],
+    "visiblePixels": 33894,
+    "forbiddenPixels": 0
+  },
+  "optional": {
+    "width": 720,
+    "height": 264,
+    "bytes": 12886,
+    "usage": "仅在平台允许更换气泡图时使用"
+  }
+}

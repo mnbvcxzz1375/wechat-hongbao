@@ -1,0 +1,11 @@
+*
+!Dockerfile
+!index.html
+!nginx.conf
+!assets/
+!assets/uploads/
+!assets/uploads/**
+!dist/
+!dist/wechat-hongbao.zip
+!media/
+!media/**

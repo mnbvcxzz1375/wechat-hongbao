@@ -1,0 +1,39 @@
+{
+  "cover": {
+    "width": 957,
+    "height": 1278,
+    "bytes": 290134,
+    "format": "jpeg"
+  },
+  "pendant": {
+    "width": 1053,
+    "height": 1746,
+    "bytes": 295409,
+    "format": "png",
+    "bounds": [
+      0,
+      0,
+      1053,
+      1746
+    ],
+    "visiblePixels": 529581,
+    "outsideBodyPixels": 94169,
+    "nearUiPixels": 0,
+    "waistBoxPixels": 0,
+    "review": []
+  },
+  "bubble": {
+    "width": 480,
+    "height": 384,
+    "bytes": 84483,
+    "format": "png",
+    "bounds": [
+      35,
+      3,
+      445,
+      364
+    ],
+    "visiblePixels": 24440,
+    "forbiddenPixels": 0
+  }
+}
