@@ -4,7 +4,7 @@
 
 一款覆盖**全年 365 天全场景**、同时支持 **「开放平台完整权限（真透明异形三件套 + 5 层真 PSD）」** 与 **「普通用户（单图拟异形，0 粉丝免费自用）」** 的微信红包封面创作 Skill，附带 **100 款风格 × 2 种权限 = 200 套**经硬校验的纯 AI 实装成品与交互式微信拆红包模拟器。
 
-[在线体验画廊（GitHub Pages）](https://mnbvcxzz1375.github.io/wechat-hongbao/) · [下载 Skill 安装包](https://raw.githubusercontent.com/mnbvcxzz1375/wechat-hongbao/main/dist/wechat-hongbao.zip) · [相比原版的优化](#相比原版的核心优化) · [100 款成品展示](#精选成品展示) · [Agent 安装 Skill](#方式一给-ai-agent-安装本-skill) · [豆包/千问/ChatGPT 直接出图](#方式二纯对话直接出图豆包--通义千问--chatgpt--即梦) · [微信权限要求](#微信平台权限要求对照) · [赞赏支持](#赞赏支持)
+[在线画廊（GitHub Pages）](https://mnbvcxzz1375.github.io/wechat-hongbao/) · [在线画廊（Google Cloud 亚洲节点）](https://wechat-hongbao-861875935567.asia-east1.run.app/) · [下载 Skill 安装包](https://raw.githubusercontent.com/mnbvcxzz1375/wechat-hongbao/main/dist/wechat-hongbao.zip) · [相比原版的优化](#相比原版的核心优化) · [100 款成品展示](#精选成品展示) · [Agent 安装 Skill](#方式一给-ai-agent-安装本-skill) · [豆包/千问/ChatGPT 直接出图](#方式二纯对话直接出图豆包--通义千问--chatgpt--即梦) · [微信权限要求](#微信平台权限要求对照) · [赞赏支持](#赞赏支持)
 
 ---
 
