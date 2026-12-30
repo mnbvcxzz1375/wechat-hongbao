@@ -1,7 +1,7 @@
 # Local heavy workspace caches & intermediate builds (clean canonical copies live in skills/, assets/uploads/, dist/, media/)
-series/
-web-samples/
-wechat-hongbao/
+/series/
+/web-samples/
+/wechat-hongbao/
 **/node_modules/
 .DS_Store
 *.log

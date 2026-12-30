@@ -1,0 +1,9 @@
+{
+  "name":"wechat-hongbao",
+  "version":"9.2.0",
+  "private":true,
+  "description":"Universal all-occasion WeChat red packet studio skill (v9.2): Zero-Box Wild Asymmetrical Breakout + Default 5-Layer Adobe PSD Source Generator (psd.mjs / bundle.mjs) + 100-Style Dual-Permission Pipeline",
+  "license":"MIT",
+  "engines":{"node":">=20"},
+  "dependencies":{"sharp":"0.34.5","fflate":"0.8.2"}
+}
