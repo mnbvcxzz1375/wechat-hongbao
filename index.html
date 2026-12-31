@@ -5907,13 +5907,23 @@ async function resolveFullResUrls(st) {
   return { cObj, pObj, bObj, cUrl, pUrl, bUrl, cleanup: () => tmpUrls.forEach(u => URL.revokeObjectURL(u)) };
 }
 
+// A new modal selection must not change an export already in flight.
+function captureDownloadState() {
+  const st = dlState;
+  if (!st) return null;
+  const { dir, isFp, zipName, a } = st;
+  const { fpCover, fpPendant, fpBubble, siCover } = a;
+  return Object.freeze({ dir, isFp, zipName, a: Object.freeze({ fpCover, fpPendant, fpBubble, siCover }) });
+}
+
 async function downloadClientPsd() {
-  if (!dlState || !dlState.isFp) return;
+  const st = captureDownloadState();
+  if (!st || !st.isFp) return;
   showToast('正在实时合成高清 5 层 Adobe PSD...');
-  const r = await resolveFullResUrls(dlState);
+  const r = await resolveFullResUrls(st);
   try {
     const { psdBytes } = await buildClientPsd(r.cUrl, r.pUrl, r.bUrl);
-    triggerBlobDownload(new Blob([psdBytes], { type: 'image/vnd.adobe.photoshop' }), `${dlState.dir}-分层源文件.psd`);
+    triggerBlobDownload(new Blob([psdBytes], { type: 'image/vnd.adobe.photoshop' }), `${st.dir}-分层源文件.psd`);
     showToast('已下载 1053×1746 五层真 PSD 源文件');
   } finally { r.cleanup(); }
 }
@@ -5921,24 +5931,25 @@ async function downloadClientPsd() {
 document.getElementById('dl-psd-js').addEventListener('click', downloadClientPsd);
 
 document.getElementById('dl-zip-js').addEventListener('click', async () => {
-  if (!dlState) return;
-  showToast(dlState.isFp ? '正在拉取高清原图并打包三件套 + 5 层 PSD...' : '正在打包高清单图 ZIP...');
-  const r = await resolveFullResUrls(dlState);
+  const st = captureDownloadState();
+  if (!st) return;
+  showToast(st.isFp ? '正在拉取高清原图并打包三件套 + 5 层 PSD...' : '正在打包高清单图 ZIP...');
+  const r = await resolveFullResUrls(st);
   try {
     const enc = new TextEncoder();
     const zipItems = [{ name: 'upload/封面图.jpg', bytes: r.cObj.bytes }];
     if (r.pObj) zipItems.push({ name: 'upload/封面挂件.png', bytes: r.pObj.bytes });
     if (r.bObj) zipItems.push({ name: 'upload/气泡挂件.png', bytes: r.bObj.bytes });
-    const repBytes = await fetchOptionalReport(dlState.dir);
+    const repBytes = await fetchOptionalReport(st.dir);
     if (repBytes) zipItems.push({ name: 'report.json', bytes: repBytes });
-    if (dlState.isFp) {
+    if (st.isFp) {
       const { psdBytes, bubbleBgBytes } = await buildClientPsd(r.cUrl, r.pUrl, r.bUrl);
       zipItems.push({ name: 'optional/bubble-background.jpg', bytes: bubbleBgBytes });
       zipItems.push({ name: 'proof/分层源文件.psd', bytes: psdBytes });
       zipItems.push({ name: '说明.txt', bytes: enc.encode('打开 upload/ 上传封面图.jpg、封面挂件.png、气泡挂件.png 至微信红包封面开放平台（cover.weixin.qq.com）；proof/分层源文件.psd 为 5 层真 Adobe PSD 源文件，可供 Photoshop / Photopea 二次编辑或在开放平台「证明材料」栏辅助提审；optional/bubble-background.jpg 仅在支持更换气泡底图入口使用。\n') });
     }
-    triggerBlobDownload(buildZipBlob(zipItems), dlState.zipName);
-    showToast(`已下载：${dlState.zipName}`);
+    triggerBlobDownload(buildZipBlob(zipItems), st.zipName);
+    showToast(`已下载：${st.zipName}`);
   } finally { r.cleanup(); }
 });
 document.getElementById('dl-copy').addEventListener('click', () => dlState && copyText(dlState.absZip, '已复制本地完整高清包路径'));
